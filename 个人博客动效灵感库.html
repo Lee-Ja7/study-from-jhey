@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人博客动效灵感库 · 从 jhey.dev 868 个原型里精选 34 个</title>
+<style>
+:root{
+  --bg:#0A0C11; --bg2:#0E1118; --panel:#141823; --panel2:#1A1F2C;
+  --ink:#E9EDF6; --muted:#8E97AB; --dim:#5C6578;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.035);
+  --saved:#4DE8D0; --picked:#FFC46B;
+  --accent:#4DE8D0; --accent2:#FF5FA2;
+  --ease-std:cubic-bezier(.4,0,.2,1);
+  --ease-enter:cubic-bezier(.22,1,.36,1);
+  --d-micro:120ms; --d-hover:180ms; --d-state:280ms; --d-enter:400ms;
+  --font-sans:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Cascadia Mono",Consolas,monospace;
+  --pad:clamp(20px,4vw,56px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-sans); font-size:14px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1100px 600px at 80% -10%, rgba(77,232,208,.075), transparent 60%),
+    radial-gradient(900px 500px at 5% 30%, rgba(255,95,162,.05), transparent 60%);
+}
+.wrap{position:relative; z-index:1; max-width:1440px; margin:0 auto; padding:0 var(--pad)}
+a{color:inherit; text-decoration:none}
+button,input{font:inherit; color:inherit}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(10,12,17,.82); backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex; align-items:center; gap:18px; min-height:64px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:11px; font-weight:750; letter-spacing:-.025em; font-size:15px; flex-shrink:0}
+.brand svg{width:30px; height:30px; overflow:visible}
+.brand svg path{fill:none; stroke:var(--saved); stroke-width:1.6; stroke-linejoin:round}
+.brand svg .f{fill:rgba(77,232,208,.14)}
+.brand .gm{animation:gemspin 12s linear infinite; transform-origin:24px 24px}
+@keyframes gemspin{to{transform:rotate(360deg)}}
+.brand small{display:block; font:10px/1.2 var(--font-mono); letter-spacing:.14em; color:var(--dim); text-transform:uppercase; font-weight:500}
+.bar-spacer{flex:1}
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+  padding:6px 12px; border-radius:999px; cursor:pointer; font-size:12px;
+  transition:transform var(--d-hover) var(--ease-std), border-color var(--d-hover) var(--ease-std),
+             background var(--d-hover) var(--ease-std), color var(--d-hover) var(--ease-std);
+}
+.chip:hover{transform:translateY(-2px); border-color:rgba(77,232,208,.45); color:var(--ink)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:rgba(77,232,208,.12); border-color:rgba(77,232,208,.5); color:var(--saved)}
+.search{
+  display:flex; align-items:center; gap:8px; border:1px solid var(--line);
+  border-radius:999px; padding:6px 13px; background:rgba(255,255,255,.025);
+  transition:border-color var(--d-hover) var(--ease-std);
+}
+.search:focus-within{border-color:rgba(77,232,208,.55)}
+.search svg{width:14px; height:14px; stroke:var(--dim); fill:none; stroke-width:1.8; flex-shrink:0}
+.search input{border:0; background:transparent; outline:0; width:132px; font-size:12px}
+.search input::placeholder{color:var(--dim)}
+.copy-btn{
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+  padding:6px 12px; border-radius:999px; cursor:pointer; font-size:12px;
+  transition:transform var(--d-hover) var(--ease-std), color var(--d-hover) var(--ease-std), border-color var(--d-hover) var(--ease-std);
+}
+.copy-btn:hover{transform:translateY(-2px); color:var(--saved); border-color:rgba(77,232,208,.45)}
+.copy-btn:active{transform:scale(.96)}
+
+/* ---------- hero ---------- */
+.hero{display:grid; grid-template-columns:1.25fr .75fr; gap:clamp(28px,5vw,80px); align-items:center; padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,88px)}
+.kicker{display:flex; align-items:center; gap:10px; font:11px/1 var(--font-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--saved); margin-bottom:22px}
+.kicker::before{content:''; width:26px; height:1px; background:var(--saved)}
+h1{margin:0; font-size:clamp(38px,6.4vw,84px); line-height:1.02; letter-spacing:-.055em; font-weight:800}
+h1 .grad{background:linear-gradient(105deg,var(--saved) 10%,#7C9CFF 52%,var(--accent2) 92%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sub{margin:22px 0 0; max-width:620px; color:var(--muted); font-size:clamp(14px,1.4vw,17px); line-height:1.8}
+.stats{display:flex; gap:clamp(20px,3vw,44px); margin-top:36px; flex-wrap:wrap}
+.stat b{display:block; font-size:clamp(26px,3vw,40px); font-weight:750; letter-spacing:-.04em; line-height:1}
+.stat b.s{color:var(--saved)} .stat b.p{color:var(--picked)}
+.stat span{font:10px/1.6 var(--font-mono); letter-spacing:.13em; text-transform:uppercase; color:var(--dim)}
+
+.orbit{position:relative; aspect-ratio:1; max-width:380px; width:100%; margin-inline:auto; display:grid; place-items:center}
+.orbit .ring{position:absolute; border:1px solid var(--line); border-radius:50%; inset:0}
+.orbit .ring:nth-child(2){inset:12%; border-style:dashed; animation:spin 34s linear infinite}
+.orbit .ring:nth-child(3){inset:26%; border-color:rgba(77,232,208,.22); animation:spin 22s linear infinite reverse}
+.orbit .ring:nth-child(4){inset:40%; border-color:rgba(255,95,162,.18); animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit .core{
+  position:relative; width:104px; height:104px; display:grid; place-items:center;
+  background:radial-gradient(circle at 35% 30%,rgba(77,232,208,.2),rgba(20,24,35,.95));
+  border:1px solid rgba(77,232,208,.35); border-radius:26px;
+  box-shadow:0 0 60px rgba(77,232,208,.14), inset 0 1px 0 rgba(255,255,255,.12);
+  transform:rotate(45deg); transition:transform var(--d-state) var(--ease-enter);
+}
+.orbit:hover .core{transform:rotate(135deg) scale(1.06)}
+.orbit .core svg{width:52px; height:52px; transform:rotate(-45deg); transition:transform var(--d-state) var(--ease-enter)}
+.orbit:hover .core svg{transform:rotate(-135deg)}
+.orbit .core svg path{fill:none; stroke:var(--saved); stroke-width:1.5; stroke-linejoin:round}
+.orbit .node{position:absolute; width:7px; height:7px; border-radius:50%; background:var(--saved); box-shadow:0 0 14px var(--saved)}
+.orbit .node:nth-of-type(1){top:2%; left:50%}
+.orbit .node:nth-of-type(2){bottom:16%; left:8%; background:var(--accent2); box-shadow:0 0 14px var(--accent2)}
+.orbit .node:nth-of-type(3){bottom:16%; right:8%; background:var(--picked); box-shadow:0 0 14px var(--picked)}
+.orbit .grid-bg{position:absolute; inset:0; border-radius:50%; opacity:.5;
+  background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+  background-size:22px 22px; -webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);
+  mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
+
+/* ---------- sections ---------- */
+.legend{display:flex; gap:20px; flex-wrap:wrap; align-items:center; padding:18px 0 6px; border-top:1px solid var(--line); color:var(--muted); font-size:12px}
+.legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px; transform:rotate(45deg)}
+.legend .s i{background:var(--saved)} .legend .p i{background:var(--picked)}
+.legend .note{margin-left:auto; color:var(--dim); font:11px var(--font-mono)}
+
+.cat{margin-top:clamp(48px,7vw,88px)}
+.cat-head{display:flex; align-items:baseline; gap:16px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:26px}
+.cat-no{font:700 12px var(--font-mono); color:var(--dim); letter-spacing:.1em}
+.cat-head h2{margin:0; font-size:clamp(20px,2.4vw,30px); font-weight:750; letter-spacing:-.035em}
+.cat-en{font:10px var(--font-mono); letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
+.cat-count{margin-left:auto; font:11px var(--font-mono); color:var(--dim)}
+
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; transition:opacity var(--d-state) var(--ease-std), transform var(--d-state) var(--ease-std)}
+.grid.is-switching{opacity:0; transform:translateY(8px)}
+.grid:empty::after{content:'没有匹配的结果 · 换个关键词试试'; grid-column:1/-1; text-align:center; padding:64px 0; color:var(--dim); font:13px var(--font-mono)}
+
+.card{
+  position:relative; display:flex; flex-direction:column; min-height:248px;
+  background:linear-gradient(155deg,var(--panel2),var(--panel));
+  border:1px solid var(--line); border-radius:14px; padding:20px 20px 18px;
+  overflow:hidden; cursor:pointer;
+  clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,0 100%);
+  transition:transform var(--d-hover) var(--ease-std), border-color var(--d-hover) var(--ease-std), box-shadow var(--d-hover) var(--ease-std);
+  animation:cardIn var(--d-enter) var(--ease-enter) both;
+  animation-delay:calc(var(--i,0) * 55ms);
+}
+@keyframes cardIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:translateY(0)}}
+.card:hover{transform:translateY(-4px); border-color:rgba(77,232,208,.42); box-shadow:0 22px 46px -30px rgba(0,0,0,.95)}
+.card:active{transform:scale(.975)}
+.card::before{
+  content:''; position:absolute; top:0; left:-60%; width:45%; height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.065),transparent);
+  transform:skewX(-18deg); transition:left 620ms var(--ease-std); pointer-events:none;
+}
+.card:hover::before{left:130%}
+.card .stripe{position:absolute; top:0; left:0; right:15px; height:2px; background:var(--cat-color,var(--saved)); opacity:.55; transition:opacity var(--d-hover) var(--ease-std)}
+.card:hover .stripe{opacity:1}
+.card-top{display:flex; align-items:center; gap:8px; margin-bottom:15px}
+.origin{font:9px/1 var(--font-mono); letter-spacing:.12em; padding:5px 7px; border-radius:4px; text-transform:uppercase}
+.origin.saved{color:var(--saved); background:rgba(77,232,208,.1); border:1px solid rgba(77,232,208,.22)}
+.origin.picked{color:var(--picked); background:rgba(255,196,107,.09); border:1px solid rgba(255,196,107,.22)}
+.lv{margin-left:auto; font:10px var(--font-mono); color:var(--dim); letter-spacing:.08em}
+.lv b{color:var(--muted); font-weight:500}
+.card h3{margin:0 0 3px; font-size:17px; font-weight:700; letter-spacing:-.025em}
+.card .slug{font:10px var(--font-mono); color:var(--dim); letter-spacing:.02em; overflow-wrap:anywhere}
+.card .desc{margin:14px 0 0; color:var(--muted); font-size:12.5px; line-height:1.7}
+.card .use{margin:12px 0 0; padding:10px 11px; border-left:2px solid var(--cat-color,var(--saved)); background:rgba(255,255,255,.022); color:#B9C2D4; font-size:11.5px; line-height:1.6; border-radius:0 6px 6px 0}
+.card .foot{margin-top:auto; padding-top:16px; display:flex; gap:5px; flex-wrap:wrap}
+.tag{font:9.5px var(--font-mono); color:var(--dim); border:1px solid var(--line); padding:3px 7px; border-radius:4px; background:rgba(255,255,255,.02)}
+.go{margin-left:auto; align-self:center; font:10px var(--font-mono); color:var(--dim); letter-spacing:.06em; transition:transform var(--d-hover) var(--ease-std), color var(--d-hover) var(--ease-std)}
+.card:hover .go{transform:translate(2px,-2px); color:var(--saved)}
+
+/* ---------- recipes ---------- */
+.recipes{margin-top:clamp(72px,10vw,130px); padding:clamp(28px,4vw,48px); border:1px solid var(--line); border-radius:18px; background:linear-gradient(150deg,rgba(77,232,208,.045),rgba(255,95,162,.025)); position:relative; overflow:hidden}
+.recipes::after{content:''; position:absolute; right:-80px; top:-80px; width:280px; height:280px; border:1px solid var(--line); border-radius:50%; pointer-events:none}
+.recipes h2{margin:0 0 8px; font-size:clamp(22px,3vw,34px); letter-spacing:-.04em}
+.recipes .lead{color:var(--muted); max-width:640px; margin:0 0 30px; font-size:13px}
+.recipe-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 30px}
+.recipe{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line)}
+.recipe .n{font:700 11px var(--font-mono); color:var(--saved); flex-shrink:0; padding-top:3px}
+.recipe h4{margin:0 0 4px; font-size:13px; font-weight:650}
+.recipe p{margin:0; color:var(--muted); font-size:11.5px; line-height:1.65}
+.rules{margin-top:32px; padding-top:24px; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px 24px}
+.rule{font-size:11.5px; color:var(--muted)}
+.rule b{display:block; color:var(--ink); font:600 10px var(--font-mono); letter-spacing:.1em; margin-bottom:3px; text-transform:uppercase}
+footer{padding:48px 0 60px; color:var(--dim); font:11px var(--font-mono); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:72px}
+footer a{color:var(--muted); border-bottom:1px solid var(--line)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity var(--d-enter) var(--ease-enter), transform var(--d-enter) var(--ease-enter); transition-delay:calc(var(--j,0) * 50ms)}
+.reveal.in{opacity:1; transform:none}
+
+:focus-visible{outline:2px solid var(--saved); outline-offset:3px; border-radius:6px}
+
+@media (max-width:1199px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr; gap:44px}
+  .orbit{max-width:300px}
+}
+@media (max-width:767px){
+  .grid{grid-template-columns:1fr}
+  .recipe-grid{grid-template-columns:1fr}
+  .search input{width:96px}
+  .topbar-in{padding:10px 0; gap:10px}
+  .bar-spacer{display:none}
+  .legend .note{margin-left:0; width:100%}
+  .card{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.12s!important; transform:none!important}
+  .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><g class="gm"><path class="f" d="M24 3 45 17 24 45 3 17Z"/><path d="M24 3 45 17 24 45 3 17Z"/><path d="M3 17h42M24 3v42M3 17l21 28 21-28"/></g></svg>
+      <span>灵感档案<small>Motif Archive</small></span>
+    </div>
+    <div class="bar-spacer"></div>
+    <div class="chips" role="group" aria-label="按来源筛选">
+      <button class="chip" data-origin="all" aria-pressed="true">全部</button>
+      <button class="chip" data-origin="saved" aria-pressed="false">你收藏的 14</button>
+      <button class="chip" data-origin="picked" aria-pressed="false">我精选的 20</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="q" type="search" placeholder="搜索效果 / 技术 / 场景" aria-label="搜索原型">
+    </label>
+    <button class="copy-btn" id="copy">复制清单</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <div class="kicker">jhey.dev · 868 prototypes · 2016—2026</div>
+      <h1>个人博客<br><span class="grad">动效灵感库</span></h1>
+      <p class="sub">从 <strong>jhey.dev</strong> 的 868 个原型里，筛出 34 个真正能迁移到个人博客的效果。每条都写清了「效果 → 技术栈 → 放在博客哪里 → 改造难度」，可以直接照着挑。</p>
+      <div class="stats">
+        <div class="stat"><b class="s">14</b><span>你收藏的</span></div>
+        <div class="stat"><b class="p">20</b><span>我补充的</span></div>
+        <div class="stat"><b>10</b><span>博客模块</span></div>
+        <div class="stat"><b>868</b><span>原型池</span></div>
+      </div>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <div class="grid-bg"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="core"><svg viewBox="0 0 48 48"><path d="M24 3 45 17 24 45 3 17Z"/><path d="M3 17h42M24 3v42M3 17l21 28 21-28"/></svg></div>
+      <span class="node"></span><span class="node"></span><span class="node"></span>
+    </div>
+  </section>
+
+  <div class="legend">
+    <span class="s"><i></i>你收藏的原型</span>
+    <span class="p"><i></i>我精选的补充</span>
+    <span class="note">◆ 难度 ★ / ★★ / ★★★ = CSS 可复用 / CSS+JS / Canvas·WebGL</span>
+  </div>
+
+  <div id="list"></div>
+
+  <section class="recipes reveal">
+    <h2>把效果真正落到博客上</h2>
+    <p class="lead">选完效果之后，这些是对应的实现配方。原则：能用 CSS 就不要上 WebGL，能滚动触发就不要自动播放。</p>
+    <div class="recipe-grid">
+      <div class="recipe"><span class="n">01</span><div><h4>滚动叙事</h4><p><code>@property</code> + <code>animation-timeline: view()</code> 驱动段落揭示与章节变色。Firefox / Safari 用 IntersectionObserver 加 class 降级。</p></div></div>
+      <div class="recipe"><span class="n">02</span><div><h4>玻璃与液态折射</h4><p><code>backdrop-filter</code> 必须配半透明底色与 <code>isolation: isolate</code>。只用于小面板，别铺满全屏。降级时把不透明度提到 92%。</p></div></div>
+      <div class="recipe"><span class="n">03</span><div><h4>Gooey 融合</h4><p><code>feGaussianBlur</code> + <code>feColorMatrix</code> 做粘稠开关，进阶用 <code>feDisplacementMap</code> 做液态拉丝。只作用在小面积控件。</p></div></div>
+      <div class="recipe"><span class="n">04</span><div><h4>镭射与颗粒</h4><p><code>conic-gradient</code> + <code>mix-blend-mode</code> + <code>feTurbulence</code> 噪声 data URI。父级加 isolation，避免混合模式污染整页。</p></div></div>
+      <div class="recipe"><span class="n">05</span><div><h4>拖拽与手势</h4><p>统一用 Pointer Events + <code>setPointerCapture</code>，只写 <code>transform</code>，移动端加 <code>touch-action: none</code>，松手用 WAAPI 回弹。</p></div></div>
+      <div class="recipe"><span class="n">06</span><div><h4>Canvas / WebGL 粒子</h4><p>单页最多一个 WebGL 上下文；<code>document.hidden</code> 时暂停 rAF；用 ResizeObserver 同步 DPR，按设备核心数降级粒子量。</p></div></div>
+      <div class="recipe"><span class="n">07</span><div><h4>View Transitions 转场</h4><p><code>document.startViewTransition()</code> 做列表到正文的切换；同一时刻 <code>view-transition-name</code> 不能重复，列表项要唯一命名。</p></div></div>
+      <div class="recipe"><span class="n">08</span><div><h4>性能与可访问性护栏</h4><p>只动 transform / opacity；动画结束移除 will-change；必写 <code>prefers-reduced-motion</code> 与 <code>:focus-visible</code>；断点 1200 / 768。</p></div></div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>一屏一焦点</b>首屏只留一个主视觉动效，卡片 hover 属次级。</div>
+      <div class="rule"><b>两条缓动</b>状态 <code>cubic-bezier(.4,0,.2,1)</code>；入场 <code>cubic-bezier(.22,1,.36,1)</code>。</div>
+      <div class="rule"><b>时长阶梯</b>微 120ms / 悬停 180ms / 状态 280ms / 入场 ≤400ms。</div>
+      <div class="rule"><b>可跳过</b>验证码、变形、粒子爆发都要能跳过或关闭。</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>数据源 · <a href="https://www.jhey.dev/index" target="_blank" rel="noopener">jhey.dev/index</a> · 868 prototypes analyzed</span>
+    <span>14 saved + 20 curated · 2026-12-06</span>
+  </footer>
+</main>
+
+<script>
+const CATS = {
+  A:{n:'首屏与品牌', en:'Hero & Brand', c:'#4DE8D0'},
+  B:{n:'卡片与作品集', en:'Cards & Portfolio', c:'#FF5FA2'},
+  C:{n:'滚动叙事与转场', en:'Scroll Story', c:'#FFC46B'},
+  D:{n:'导航与锚点', en:'Nav & Anchors', c:'#7C9CFF'},
+  E:{n:'按钮与控件', en:'Buttons & Controls', c:'#A78BFA'},
+  F:{n:'加载与状态', en:'Loading & States', c:'#5DD8A0'},
+  G:{n:'趣味彩蛋', en:'Easter Eggs', c:'#FF8A65'},
+  H:{n:'图片与媒体', en:'Image & Media', c:'#38BDF8'},
+  I:{n:'表单与订阅', en:'Forms & Subscribe', c:'#F472B6'},
+  J:{n:'页脚与署名', en:'Footer & Signoff', c:'#FBBF24'}
+};
+
+const ITEMS = [
+  // ---- 用户收藏 14 ----
+  {s:'holo-stickers',n:'全息贴纸',e:'Holo stickers',c:'A',o:'saved',d:'四种材质贴纸（镭射/闪粉边/透明/纸质），从边缘撕起、拖动、松手贴回。',u:'关于我贴纸墙、里程碑徽章、可拖拽社交入口；撕贴手势本身就是记忆点。',t:['WebGL','mask','feTurbulence','Draggable'],l:3},
+  {s:'sand-cube',n:'沙块',e:'sand cube',c:'A',o:'saved',d:'WebGL 沙粒模拟立方体，可拖动旋转、沙粒坍塌。',u:'技术/创客类博客的 Hero 装置；通用博客慎用，交互成本偏高。',t:['WebGL','conic-gradient','noise'],l:3},
+  {s:'hyperspace-button',n:'超空间按钮',e:'Hyperspace Button',c:'E',o:'saved',d:'玻璃质感按钮 + WebGL 光环，按下触发「跃迁」。',u:'主 CTA「进入博客 / 订阅」，给入口仪式感；可降级为纯 CSS 光晕。',t:['WebGL','mask','blur','pointer'],l:3},
+  {s:'transformer',n:'Trans-form-er',e:'Transformer',c:'I',o:'saved',d:'表单提交时「变形」为机器人，带 view-transition。',u:'订阅/登录成功动效、品牌彩蛋；变形过程必须可跳过。',t:['View Transitions','GSAP','Canvas','oklch'],l:3},
+  {s:'anchor-hover-cards',n:'锚点悬停卡',e:'Anchor Hover Cards',c:'B',o:'saved',d:'Bento 网格卡片，锚点驱动悬停扩散 + 彩虹边缘。',u:'最实用的一条：文章分类卡、项目 Bento 首页、标签卡；纯 CSS 可移植。',t:['conic-gradient','mix-blend-mode','color-mix'],l:2},
+  {s:'infinite-grid-playground',n:'无限网格游乐场',e:'Infinite Grid Playground',c:'B',o:'saved',d:'可无限拖拽的网格画布，内含多种主题作品格。',u:'作品集无限画布、标签云网格；移动端要改成常规网格。',t:['backdrop-filter','clip-path','pointer'],l:3},
+  {s:'pro-scroll-masking',n:'Pro 滚动遮罩',e:'pro-scroll-masking',c:'C',o:'saved',d:'滚动驱动的多列遮罩渐显，带宽度调节对比。',u:'长文阅读核心：正文段落/图片滚动揭示、章节转场；需 @supports 兜底。',t:['animation-timeline','@property','mask'],l:2},
+  {s:'liquid-toggle',n:'液态开关',e:'Liquid Toggle',c:'E',o:'saved',d:'SVG Gooey 位移开关，带遮罩/镂空/调试多形态。',u:'深色模式切换、分类筛选开关；Gooey 滤镜只作用在小面积控件上。',t:['feDisplacementMap','feGaussianBlur','mask'],l:2},
+  {s:'puzzle-captcha',n:'谜题验证码',e:'Puzzle Captcha',c:'G',o:'saved',d:'拖拽拼图验证，含轨道与刻度。',u:'评论区反垃圾、私密文章解锁；不要放进主阅读流。',t:['clip-path','oklch','SVG','steps()'],l:2},
+  {s:'unlimited-tokens',n:'无限代币',e:'Unlimited tokens',c:'G',o:'saved',d:'CSS mask 硬币/钥匙 + holster 收纳，可拖拽。',u:'游戏化积分、点赞/打赏视觉；几乎零 JS。',t:['mask-image','color-mix','Draggable'],l:1},
+  {s:'dot-rows-loader',n:'点网格加载器',e:'dot-grid-loader-sync',c:'F',o:'saved',d:'点阵按列错峰同步加载，带抖动。',u:'首屏加载骨架、文章列表加载态、「加载更多」指示器；纯 CSS。',t:['steps()','--i','grid'],l:1},
+  {s:'dont-touch',n:'别碰密码',e:"don't touch the code",c:'G',o:'saved',d:'代码字符会「躲开」鼠标，标签页带曲线位移。',u:'代码展示彩蛋、「别碰这段代码」互动区；技术博客的 personality。',t:['clip-path','mask','random'],l:2},
+  {s:'esp32-particle-sim',n:'ESP32 粒子模拟',e:'esp32 particle sim',c:'G',o:'saved',d:'Canvas 粒子在点阵屏上模拟，可拖拽旋转设备。',u:'硬件/创客类博客的交互演示嵌件；通用博客慎用。',t:['Canvas','backdrop-filter','Draggable'],l:3},
+  {s:'generative-sprite-masks',n:'生成精灵蒙版',e:'Generative Sprite Masks',c:'I',o:'saved',d:'@property 驱动的精灵图蒙版动画 + 邀请表单。',u:'订阅邀请框、头像框生成、文章封面自动生成。',t:['@property','mask-image','noise'],l:2},
+  // ---- 我精选 20 ----
+  {s:'scroll-driven-logo',n:'滚动驱动 Logo',e:'scroll-driven-logo',c:'D',o:'picked',d:'滚动后 Logo 从 Hero 收缩位移到角落，带调试面板。',u:'博客必备：文章阅读时品牌 Logo 平滑吸顶；比 CSS sticky 更有质感。',t:['@property','animation-timeline','IO'],l:2},
+  {s:'pixel-displacement-text',n:'像素置换文字',e:'pixel-displacement-text',c:'A',o:'picked',d:'WebGL 像素置换标题文字，跟随鼠标扰动。',u:'文章大标题的招牌效果；只用于单篇文章 Hero。',t:['WebGL','Canvas','rAF'],l:3},
+  {s:'section-color-crossfade',n:'章节色交叉淡入',e:'section-color-crossfade',c:'C',o:'picked',d:'滚动驱动章节背景色交叉淡入，带导航索引。',u:'长文多章节氛围切换、摄影类博客章节过渡。',t:['@property','animation-timeline','oklch'],l:2},
+  {s:'eased-gradient-cards',n:'缓动渐变卡片',e:'eased-gradient-cards',c:'B',o:'picked',d:'缓动渐变卡片，附「线性 vs 缓动」对比与曲线控制。',u:'文章卡片封面渐变；解决渐变生硬的通用问题。',t:['mask-image','color-mix','--eased'],l:2},
+  {s:'progressive-blur-cards',n:'渐进模糊卡片',e:'progressive-blur-cards',c:'B',o:'picked',d:'渐进式模糊卡片，文字浮层可读性更好。',u:'文章封面图上的文字处理；比统一模糊更高级。',t:['backdrop-filter','blur-stack','mask'],l:2},
+  {s:'knockout-video-card',n:'镂空视频卡',e:'knockout-video-card',c:'B',o:'picked',d:'视频镂空卡片 + 镭射票面 + 接触/环境双层阴影。',u:'置顶视频文章卡片、播客/视频博客重点推荐位。',t:['mix-blend-mode','perspective','noise'],l:3},
+  {s:'depth-map-cards',n:'深度图视差卡',e:'depth-map-cards',c:'B',o:'picked',d:'深度图视差卡片，滚动触发 + 聚光轮播。',u:'作品卡片立体视差；技术博客作品集。',t:['animation-timeline','WebGL','IO'],l:3},
+  {s:'adaptive-radius',n:'自适应圆角',e:'adaptive-radius',c:'B',o:'picked',d:'卡片圆角随容器/空间自适应，带引导线。',u:'响应式卡片圆角系统；一套变量适配所有断点。',t:['ResizeObserver','color-mix','oklch'],l:2},
+  {s:'border-shape-demo',n:'异形边框标签',e:'border-shape-demo',c:'D',o:'picked',d:'clip-path 异形标签页 + 分层阴影 + 锁定动画。',u:'分类 Tab / 标签切换；异形边框比普通圆角更抓眼。',t:['@property','clip-path','mask'],l:2},
+  {s:'view-transition-strips',n:'条带式转场',e:'view-transition-strips',c:'C',o:'picked',d:'条带式 View Transition，元素分片交错切换。',u:'文章列表 → 正文的页面转场；SPA 博客尤其适合。',t:['View Transitions','@property','clip-path'],l:2},
+  {s:'inertia-scroll',n:'惯性 Coverflow',e:'inertia-scroll',c:'C',o:'picked',d:'惯性 Coverflow 轮播，带进度与控制器。',u:'相关文章推荐、系列文章导航。',t:['@property','animation-timeline','perspective'],l:3},
+  {s:'composable-scroll',n:'可组合滚动',e:'composable-scroll',c:'C',o:'picked',d:'可组合滚动轮播，进度/淡出/间距可插拔。',u:'横向文章列表；比惯性轮播更轻量。',t:['@property','rAF','ResizeObserver'],l:2},
+  {s:'lazy-gallery',n:'懒加载画廊',e:'lazy-gallery',c:'F',o:'picked',d:'IntersectionObserver 懒加载画廊 + Lenis 平滑滚动。',u:'图片密集的摄影/设计博客；首屏性能优化标配。',t:['IntersectionObserver','rAF'],l:2},
+  {s:'fizzy-button',n:'气泡粒子按钮',e:'fizzy-button',c:'E',o:'picked',d:'邻近感知粒子按钮：靠近时唤醒环、点击爆发粒子。',u:'订阅按钮、回到顶部；有「可感知」的高级感。',t:['Canvas','IO','ResizeObserver'],l:2},
+  {s:'ios-anchor-popover',n:'iOS 锚点弹层',e:'ios-anchor-popover',c:'D',o:'picked',d:'iOS 风格锚点弹出菜单，带弹簧曲线与手指跟随。',u:'文章分享菜单、目录浮层、移动端操作面板。',t:['backdrop-filter','spring 变量','Draggable'],l:2},
+  {s:'liquid-glass-component',n:'液态玻璃画廊',e:'liquid-glass-component',c:'H',o:'picked',d:'WebGL 透镜玻璃画廊，拖动改变折射。',u:'作品图集放大预览；玻璃质感与液态折射结合。',t:['WebGL','backdrop-filter','ResizeObserver'],l:3},
+  {s:'ascii-cursor-reveal',n:'ASCII 光标显影',e:'ascii-cursor-reveal',c:'H',o:'picked',d:'光标跟随的 ASCII 字符显影，支持拖入图片。',u:'文章封面图趣味显影、about 页头像。',t:['Canvas','rAF','random'],l:3},
+  {s:'svg-bloom-filter',n:'SVG 泛光滤镜',e:'svg-bloom-filter',c:'H',o:'picked',d:'SVG 泛光滤镜对比，开关切换前后。',u:'图片发光效果、封面注意力引导；纯 SVG 方案。',t:['feGaussianBlur','mask','clip-path'],l:1},
+  {s:'signoff',n:'手写签名',e:'signoff',c:'J',o:'picked',d:'手写签名逐笔绘制动画，可参数化速度/延迟。',u:'文章末尾署名、页脚签名；给每篇文章一个「落款」。',t:['stroke-dasharray','animate()','Canvas'],l:2},
+  {s:'clean-code',n:'高压洗码',e:'clean-code',c:'G',o:'picked',d:'高压水枪冲洗代码，脏代码变干净。',u:'开发者博客的「代码清洁」互动彩蛋；适合「关于/方法论」页。',t:['WebGL','Canvas','text-shadow'],l:3}
+];
+
+let origin = 'all', query = '';
+const list = document.getElementById('list');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function cardHTML(it, i){
+  const cat = CATS[it.c];
+  const tags = it.t.map(x=>`<span class="tag">${x}</span>`).join('');
+  const stars = '★'.repeat(it.l) + '<span>' + '☆'.repeat(3-it.l) + '</span>';
+  return `<a class="card" href="https://www.jhey.dev/prototypes/2026/${it.s}/index.html" target="_blank" rel="noopener"
+      style="--i:${Math.min(i,8)};--cat-color:${cat.c}" aria-label="打开 ${it.n} 原型演示">
+    <span class="stripe"></span>
+    <div class="card-top">
+      <span class="origin ${it.o}">${it.o==='saved'?'你收藏':'我精选'}</span>
+      <span class="lv">${stars}</span>
+    </div>
+    <h3>${it.n}</h3><div class="slug">${it.e}</div>
+    <p class="desc">${it.d}</p>
+    <p class="use">${it.u}</p>
+    <div class="foot">${tags}<span class="go">演示 ↗</span></div>
+  </a>`;
+}
+
+function render(){
+  const q = query.trim().toLowerCase();
+  const matched = ITEMS.filter(it=>{
+    if(origin!=='all' && it.o!==origin) return false;
+    if(!q) return true;
+    return [it.n,it.e,it.s,it.d,it.u,...it.t,CATS[it.c].n].join(' ').toLowerCase().includes(q);
+  });
+  let html='', idx=0;
+  for(const [key,cat] of Object.entries(CATS)){
+    const group = matched.filter(it=>it.c===key);
+    if(!group.length) continue;
+    html += `<section class="cat reveal" style="--j:${idx}">
+      <div class="cat-head">
+        <span class="cat-no">${key}</span><h2>${cat.n}</h2><span class="cat-en">${cat.en}</span>
+        <span class="cat-count">${group.length} 个</span>
+      </div>
+      <div class="grid">${group.map((it,j)=>cardHTML(it,j)).join('')}</div>
+    </section>`;
+    idx++;
+  }
+  list.innerHTML = html;
+  observe();
+}
+
+let io;
+function observe(){
+  if(io) io.disconnect();
+  if(reduce){ document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')); return; }
+  io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.06, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+}
+
+function transition(fn){
+  const grid = list;
+  if(reduce){ fn(); return; }
+  grid.style.opacity='0'; grid.style.transform='translateY(8px)';
+  setTimeout(()=>{ fn(); grid.style.opacity=''; grid.style.transform=''; }, 140);
+}
+
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    origin = btn.dataset.origin;
+    transition(render);
+  });
+});
+
+let timer;
+document.getElementById('q').addEventListener('input',e=>{
+  clearTimeout(timer);
+  timer = setTimeout(()=>{ query = e.target.value; transition(render); }, 160);
+});
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  const text = ITEMS.map(it=>`- ${it.n} (${it.s}) · ${CATS[it.c].n} · ${it.o==='saved'?'收藏':'精选'} · https://www.jhey.dev/prototypes/2026/${it.s}/index.html`).join('\n');
+  try{
+    await navigator.clipboard.writeText('个人博客动效灵感库（34 条）\n'+text);
+    e.target.textContent='已复制 ✓';
+  }catch(err){ e.target.textContent='复制失败'; }
+  setTimeout(()=>e.target.textContent='复制清单', 1600);
+});
+
+render();
+</script>
+</body>
+</html>
